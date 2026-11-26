@@ -83,9 +83,10 @@ Você digita a senha e resolve o que o AliExpress pedir (SMS, Google, captcha).
 A ferramenta fica perguntando à API, de dentro da própria página, se a sessão
 já vale, e só então grava os cookies.
 
-O segundo é o mais rápido se você já usa o AliExpress no Chrome, no Arc, no
-Brave ou no Edge: ele lê os cookies pelo Keychain (o macOS pede permissão uma
-vez) e não abre janela nenhuma.
+O segundo é o mais rápido se você já usa o AliExpress no Nook, no Dia, no
+Chrome, no Arc, no Brave ou no Edge: lê os cookies do Nook direto do disco e os
+dos Chromium pelo Keychain (o macOS pede permissão uma vez), sem abrir janela
+nenhuma.
 
 Nos dois casos a sessão é gravada cifrada com AES-256-GCM em
 `~/.config/aliexpress-mcp/session.enc` (0600). Detalhes, o que é gravado e
@@ -153,7 +154,7 @@ Todas opcionais. A tabela completa está em
 | `ALIEXPRESS_READ_ONLY` | `0` | Não registra `login`, `sync` e `export` |
 | `ALIEXPRESS_COMPACT` | `0` | Respostas mínimas por padrão, para economizar contexto |
 | `ALIEXPRESS_BROWSER_CHANNEL` | `chrome` | `chrome`, `chromium` ou `msedge` |
-| `ALIEXPRESS_IMPORT_BROWSER` | — | `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
+| `ALIEXPRESS_IMPORT_BROWSER` | — | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
 | `ALIEXPRESS_MIN_INTERVAL_MS` | `400` | Intervalo mínimo entre requisições |
 | `ALIEXPRESS_JITTER_MS` | `200` | Variação aleatória somada ao intervalo |
 

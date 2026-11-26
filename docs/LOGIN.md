@@ -36,12 +36,16 @@ do zero).
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-aliexpress login --from-browser chrome    # dia | arc | chrome | chromium | brave | edge
+aliexpress login --from-browser nook    # nook | dia | arc | chrome | chromium | brave | edge
 ```
 
-Lê o banco de cookies do navegador e decifra com a chave que ele guarda no
-Keychain. O macOS vai pedir sua permissão uma vez. Nada é automatizado no
-navegador e nenhuma senha é lida.
+No Nook (WebKit), lê os cookies que ele grava sem criptografia em
+`~/Library/WebKit/com.gstudios.nook` e os de sessão em
+`~/Library/Application Support/com.gstudios.nook/SessionCookies`; a sessão usa o
+user agent do Safari instalado, como o Nook. Nos navegadores Chromium, lê o banco
+de cookies e decifra com a chave que o navegador guarda no Keychain; o macOS vai
+pedir sua permissão uma vez. Nada é automatizado no navegador e nenhuma senha é
+lida.
 
 **Ressalva:** a sessão passa a ser compartilhada com aquele navegador. Se o
 AliExpress rotacionar um cookie de um lado, o outro pode cair; reimportar
