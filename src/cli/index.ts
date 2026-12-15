@@ -202,7 +202,7 @@ export async function runCli(argv: string[], version: string): Promise<void> {
     .description("Abre o navegador para entrar na conta do AliExpress e salva a sessão")
     .option("--timeout <minutes>", "minutos esperando o login (default 5)")
     .option("--fresh", "apaga o perfil do navegador antes de abrir")
-    .option("--from-browser <browser>", "importa a sessão de nook|dia|arc|chrome|chromium|brave|edge (macOS)")
+    .option("--from-browser <browser>", "importa a sessão de chrome|chromium|edge (macOS)")
     .action((options) =>
       invoke(
         "login",

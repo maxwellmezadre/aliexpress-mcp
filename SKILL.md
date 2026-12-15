@@ -57,7 +57,7 @@ parâmetros em `TOOLS.md`, ao lado deste arquivo.
 | Tool | CLI | Para quê |
 | --- | --- | --- |
 | `auth_status` | `aliexpress status [--verify]` | Tem sessão? De que conta e moeda? |
-| `login` | `aliexpress login [--from-browser arc]` | Obter ou renovar a sessão |
+| `login` | `aliexpress login [--from-browser chrome]` | Obter ou renovar a sessão |
 | `doctor` | `aliexpress doctor` | Qual camada quebrou |
 | `sync` | `aliexpress sync [--full] [--reparse]` | Preencher o cache (em blocos) |
 | `list_orders` | `aliexpress orders [--status --from --to --store]` | Listar pedidos com seus produtos |
