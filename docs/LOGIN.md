@@ -36,8 +36,12 @@ do zero).
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-aliexpress login --from-browser chrome    # chrome | chromium | edge
+aliexpress login --from-browser chrome    # chrome | chromium | edge | ardia
 ```
+
+Sem `--from-browser`, o `login` importa do navegador padrão do macOS quando ele é um
+desses. Se não for, abre a janela. `ALIEXPRESS_IMPORT_BROWSER` fixa um navegador, e
+`ALIEXPRESS_IMPORT_BROWSER=none` usa sempre a janela.
 
 Lê o banco de cookies do navegador e decifra com a chave que ele guarda no
 Keychain. O macOS vai pedir sua permissão uma vez. Nada é automatizado no

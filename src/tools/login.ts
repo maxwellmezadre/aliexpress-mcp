@@ -33,7 +33,7 @@ export const login = defineTool({
         IMPORT_BROWSERS.map((browser) => Type.Literal(browser)),
         {
           description:
-            "Importa os cookies de um navegador já logado (só macOS, via Keychain) em vez de abrir uma janela",
+            "Importa os cookies de um navegador já logado (só macOS, via Keychain) em vez de abrir uma janela; sem isto, usa o navegador padrão do macOS, se suportado",
         },
       ),
     ),

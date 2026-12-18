@@ -5,12 +5,17 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+
+- Importar a sessão do navegador Ardia (`ardia`).
+- Sem `--from-browser` e sem `ALIEXPRESS_IMPORT_BROWSER`, o `login` importa do navegador
+  padrão do macOS quando ele é suportado. `ALIEXPRESS_IMPORT_BROWSER=none` mantém
+  a janela de login.
+
 ### Removed
 
 - Importar a sessão do Arc e do Brave: `--from-browser`, a tool `login` e
-  `ALIEXPRESS_IMPORT_BROWSER` aceitam só `chrome`, `chromium` e `edge`.
-  Sem `--import-browser`, o `bun run setup` usa o Chrome quando ele está
-  instalado.
+  `ALIEXPRESS_IMPORT_BROWSER` não aceitam mais `arc` nem `brave`.
 
 ## [0.2.0] - 2026-09-07
 

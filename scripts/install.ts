@@ -10,7 +10,7 @@ import pkg from "../package.json" with { type: "json" };
 // shell PATH), and install the Skill. Idempotent: run it again to update.
 //
 // Usage: bun run setup [--prefix=~/.local/bin] [--skip-build] [--dry-run]
-//                      [--import-browser=chrome|chromium|edge]
+//                      [--import-browser=chrome|chromium|edge|ardia]
 
 const NAME = "aliexpress";
 const ENV_PREFIX = "ALIEXPRESS";
@@ -29,10 +29,9 @@ const PREFIX = expandHome(option("prefix") ?? join(homedir(), ".local", "bin"));
 const BIN = join(PREFIX, NAME);
 const CLAUDE_JSON = join(homedir(), ".claude.json");
 const SKILL_DIR = join(homedir(), ".claude", "skills", `${NAME}-mcp`);
-const IMPORT_BROWSERS = ["chrome", "chromium", "edge"];
-// No flag: Chrome when it is installed (the session is imported from it), else none.
-const importBrowser =
-  option("import-browser") ?? (existsSync("/Applications/Google Chrome.app") ? "chrome" : undefined);
+const IMPORT_BROWSERS = ["chrome", "chromium", "edge", "ardia"];
+// No flag: nothing is registered, and the login follows the system default browser.
+const importBrowser = option("import-browser");
 const dry = flag("dry-run");
 
 const step = (message: string): void => console.error(`\n${message}`);

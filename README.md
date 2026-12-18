@@ -74,7 +74,7 @@ vem do sistema.
 A senha nunca passa por aqui. Dois caminhos:
 
 ```sh
-aliexpress login                        # abre o Google Chrome para você entrar
+aliexpress login                        # usa o navegador padrão do macOS, ou abre o Chrome
 aliexpress login --from-browser chrome  # importa a sessão de um navegador já logado (macOS)
 ```
 
@@ -83,9 +83,10 @@ Você digita a senha e resolve o que o AliExpress pedir (SMS, Google, captcha).
 A ferramenta fica perguntando à API, de dentro da própria página, se a sessão
 já vale, e só então grava os cookies.
 
-O segundo é o mais rápido se você já usa o AliExpress no Chrome, no Chromium
-ou no Edge: ele lê os cookies pelo Keychain (o macOS pede permissão uma vez) e
-não abre janela nenhuma.
+O segundo é o mais rápido se você já usa o AliExpress no Chrome, no Chromium, no
+Edge ou no Ardia: ele lê os cookies pelo Keychain (o macOS pede permissão uma vez)
+e não abre janela nenhuma. Se um deles é o navegador padrão do macOS, o `login`
+sem opções já importa dele.
 
 Nos dois casos a sessão é gravada cifrada com AES-256-GCM em
 `~/.config/aliexpress-mcp/session.enc` (0600). Detalhes, o que é gravado e
@@ -153,7 +154,7 @@ Todas opcionais. A tabela completa está em
 | `ALIEXPRESS_READ_ONLY` | `0` | Não registra `login`, `sync` e `export` |
 | `ALIEXPRESS_COMPACT` | `0` | Respostas mínimas por padrão, para economizar contexto |
 | `ALIEXPRESS_BROWSER_CHANNEL` | `chrome` | `chrome`, `chromium` ou `msedge` |
-| `ALIEXPRESS_IMPORT_BROWSER` | — | `chrome` \| `chromium` \| `edge` |
+| `ALIEXPRESS_IMPORT_BROWSER` | navegador padrão do macOS | Navegador de onde o `login` importa a sessão (macOS): `chrome`, `chromium`, `edge` ou `ardia`; `none` abre a janela |
 | `ALIEXPRESS_MIN_INTERVAL_MS` | `400` | Intervalo mínimo entre requisições |
 | `ALIEXPRESS_JITTER_MS` | `200` | Variação aleatória somada ao intervalo |
 

@@ -28,10 +28,11 @@ const LOCATIONS: Record<BrowserId, { label: string; dir: string; service: string
   chrome: { label: "Google Chrome", dir: "Google/Chrome", service: "Chrome Safe Storage" },
   chromium: { label: "Chromium", dir: "Chromium", service: "Chromium Safe Storage" },
   edge: { label: "Microsoft Edge", dir: "Microsoft Edge", service: "Microsoft Edge Safe Storage" },
+  ardia: { label: "Ardia", dir: "com.ardia.browser/Chromium", service: "Ardia Safe Storage" },
 };
 
 const APP_SUPPORT = "Library/Application Support";
-/** Used only when the browser's "Last Version" file is missing. */
+/** Used only when the browser does not record its version. */
 const FALLBACK_CHROMIUM_VERSION = "152.0.0.0";
 const WINDOWS_EPOCH_OFFSET_SECONDS = 11_644_473_600;
 
@@ -67,6 +68,19 @@ export function decryptCookieValue(encrypted: Buffer, key: Buffer, hostKey: stri
     plain = plain.subarray(32);
   }
   return plain.toString("utf8");
+}
+
+/** "Last Version", or the profile's Preferences in a browser that does not write that file (Ardia). */
+export function chromiumVersion(versionFile: string): string {
+  if (existsSync(versionFile)) return readFileSync(versionFile, "utf8").trim();
+  try {
+    const prefs = JSON.parse(readFileSync(join(versionFile, "..", "Default", "Preferences"), "utf8")) as {
+      extensions?: { last_chrome_version?: string };
+    };
+    return prefs.extensions?.last_chrome_version ?? FALLBACK_CHROMIUM_VERSION;
+  } catch {
+    return FALLBACK_CHROMIUM_VERSION;
+  }
 }
 
 /** Chrome ≥ 101 sends a reduced UA: only the major version is real. */
@@ -175,7 +189,7 @@ export async function importFromBrowser(ctx: Ctx, opts: ImportOptions, deps: Imp
   const password = await (deps.readKeychainPassword ?? readKeychainPassword)(service);
   const cookies = readBrowserCookies(deps.dbPath ?? cookieDbPath(opts.browser), deriveKey(password), host);
   const versionFile = deps.lastVersionPath ?? lastVersionPath(opts.browser);
-  const userAgent = userAgentFor(existsSync(versionFile) ? readFileSync(versionFile, "utf8").trim() : FALLBACK_CHROMIUM_VERSION);
+  const userAgent = userAgentFor(chromiumVersion(versionFile));
   const regional = {
     ...regionalFromJar(cookies),
     ...(ctx.config.region ? { region: ctx.config.region } : {}),
